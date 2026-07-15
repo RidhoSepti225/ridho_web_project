@@ -1,11 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GreetingsController;
 
-Route::get('/', function () {
-    return ('Selamat datang di aplikasi laravel!');
-});
+Route::get('/', [GreetingsController::class, 'welcome']);
 
-Route::get('/hello/{name}', function ($name) {
-    return 'Hello, ' . $name . '!';
-});
+Route::get('/greet/{name}/{npm}', [GreetingsController::class, 'greet']);
